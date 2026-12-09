@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RPG Market Workshop</title>
+<style>
+:root{--bg:#12151a;--panel:#1b2028;--panel2:#232a34;--line:#333c49;--text:#e8edf4;--muted:#9aa7b6;--accent:#6ea8fe;--good:#69d18a;--warn:#f2b95c;--bad:#ef6a6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:#171b22;position:sticky;top:0;z-index:5}
+h1{font-size:17px;margin:0;margin-right:auto}.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button,.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:7px 11px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--accent)}button.primary{background:#28527d;border-color:#3d6ea8}button.danger{background:#5d2730;border-color:#843644}
+main{padding:18px;max-width:1400px;margin:auto}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:16px}h3{margin:14px 0 6px;font-size:14px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:4px;min-width:170px}
+label{font-size:12px;color:var(--muted)}input,select,textarea{background:#10141a;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:inherit;min-width:110px}
+textarea{width:100%;min-height:220px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.num{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.small{font-size:12px}
+.total{font-size:18px;font-weight:700}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.breakdown{border:1px solid var(--line);border-radius:8px;padding:10px;background:#161b22;margin-top:10px}
+.step{border-left:3px solid var(--accent);padding:6px 10px;margin:8px 0;background:#1d232c;border-radius:0 6px 6px 0}
+.pill{display:inline-block;background:#2b3542;border:1px solid var(--line);padding:2px 7px;border-radius:999px;font-size:11px;margin:2px}
+.notice{padding:8px 10px;border-radius:7px;background:#2d2417;border:1px solid #6b5324;color:#f4cf90;margin:8px 0}
+.hidden{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>RPG Market Workshop</h1><nav class="tabs" id="tabs"></nav></header>
+<main id="main"></main>
+
+<script>
+const STORE_KEY='rpg_market_workshop_v1';
+
+function req(q,item){return {qty:String(q),item}}
+function opt(...requirements){return {requirements}}
+function step(...options){return {options}}
+function recipe(...steps){return steps}
+
+const ANY_METAL='any:metal_ingots';
+
+function initialData(){
+ return {
+  version:1,
+  currencies:[{id:'stones',name:'Erstonian Stones',symbol:' Stones',rate:1}],
+  activeCurrency:'stones',
+  settings:{merchantSell:1.30,playerSell:0.70,tierBonusPerTier:0.10,roundMerchant:'up',roundPlayer:'down'},
+  families:{metal_ingots:{name:'Metal Ingot (ANY)',items:['metal_ingot_iron','metal_ingot_copper','metal_ingot_gold','metal_ingot_steel','metal_ingot_scrap']}},
+  biomes:{
+   plains:{name:'Plains',table:['Various Fruit','Various Herbs','Raw Meat','Various Fruit','Bones','Various Herbs','Leather','Raw Mineral (Salt)','Various Mushrooms','Raw Meat','Wood Bundle','Bones']},
+   hills:{name:'Hills',table:['Raw Ore (Iron)','Various Herbs','Bones','Raw Mineral (Coal)','Leather','Raw Ore (Copper)','Wood Bundle','Various Mushrooms','Raw Mineral (Crystal)','Raw Meat','Raw Ore (Gold)','Various Fruit']},
+   forest:{name:'Forest',table:['Wood Bundle','Various Mushrooms','Wood Bundle','Raw Meat','Hide Leather','Bones','Various Fruit','Wood Bundle','Various Mushrooms','Various Herbs','Wood Bundle','Raw Mineral (Salt)']},
+   mountain:{name:'Mountain',table:['Raw Ore (Iron)','Raw Mineral (Coal)','Raw Mineral (Crystal)','Bones','Raw Ore (Copper)','Raw Mineral (Salt)','Raw Ore (Iron)','Raw Mineral (Coal)','Raw Ore (Gold)','Raw Mineral (Salt)','Various Mushrooms','Raw Ore (Gold)']}
+  },
+  settlements:[
+   {id:'standard',name:'Standard Merchant',biome:'',nearby:[],sell:1.30,buy:0.70},
+   {id:'premium',name:'Premium / Travelling Merchant',biome:'',nearby:[],sell:1.70,buy:0.30}
+  ],
+  items:[
+   {id:'wood_bundle',name:'Wood Bundle',tier:1,baseValue:5},
+   {id:'bones',name:'Bones',tier:1,baseValue:3},
+   {id:'leather',name:'Leather',tier:1,baseValue:8},
+   {id:'raw_meat',name:'Raw Meat',tier:1,baseValue:10},
+   {id:'raw_ore_iron',name:'Raw Ore (Iron)',tier:1,baseValue:7},
+   {id:'raw_ore_copper',name:'Raw Ore (Copper)',tier:1,baseValue:12},
+   {id:'raw_ore_gold',name:'Raw Ore (Gold)',tier:1,baseValue:15},
+   {id:'raw_mineral_crystal',name:'Raw Mineral (Crystal)',tier:1,baseValue:10},
+   {id:'raw_mineral_coal',name:'Raw Mineral (Coal)',tier:1,baseValue:20},
+   {id:'raw_mineral_salt',name:'Raw Mineral (Salt)',tier:1,baseValue:10},
+   {id:'various_fruit',name:'Various Fruit',tier:1,baseValue:7},
+   {id:'various_herbs',name:'Various Herbs',tier:1,baseValue:6},
+   {id:'various_mushrooms',name:'Various Mushrooms',tier:1,baseValue:5},
+   {id:'scrap_metal',name:'Scrap Metal',tier:1,baseValue:1},
+   {id:'water',name:'Water',tier:1,baseValue:1},
+   {id:'rune',name:'Rune',tier:1,baseValue:50},
+
+   {id:'metal_ingot_iron',name:'Metal Ingot (Iron)',tier:2,recipe:recipe(step(opt(req(2,'raw_ore_iron'),req(1,'raw_mineral_coal'))))},
+   {id:'metal_ingot_copper',name:'Metal Ingot (Copper)',tier:2,recipe:recipe(step(opt(req(2,'raw_ore_copper'),req(1,'raw_mineral_coal'))))},
+   {id:'metal_ingot_gold',name:'Metal Ingot (Gold)',tier:2,recipe:recipe(step(opt(req(2,'raw_ore_gold'),req(1,'raw_mineral_coal'))))},
+   {id:'metal_ingot_steel',name:'Metal Ingot (Steel)',tier:2,recipe:recipe(step(opt(req(1,'metal_ingot_iron'),req(2,'raw_mineral_coal'))))},
+   {id:'metal_ingot_scrap',name:'Metal Ingot (Scrap)',tier:2,recipe:recipe(step(opt(req(2,'scrap_metal'),req(1,'raw_mineral_coal'))))},
+   {id:'fabric',name:'Fabric',tier:2,recipe:recipe(step(opt(req(3,'wood_bundle')),opt(req(4,'various_herbs')),opt(req(1,'leather'))))},
+   {id:'flour_bag',name:'Flour Bag',tier:2,recipe:recipe(step(opt(req(2,'wood_bundle'),req(1,'various_herbs'),req(1,'various_fruit'),req(1,'various_mushrooms'),req(1,'bones'))),step(opt(req(1,'fabric'))))},
+   {id:'planks',name:'Planks',tier:2,recipe:recipe(step(opt(req(4,'wood_bundle'))))},
+   {id:'container',name:'Container',tier:2,recipe:recipe(step(opt(req('X','fabric'),req('X','planks'),req('X',ANY_METAL),req('X','raw_mineral_crystal'))))},
+   {id:'bedroll',name:'Bedroll',tier:2,recipe:recipe(step(opt(req(2,'wood_bundle'),req(4,'fabric'))))},
+   {id:'healing_item',name:'Healing Item',tier:2,recipe:recipe(step(opt(req(2,'various_fruit'),req(2,'various_mushrooms'),req(2,'various_herbs'),req(4,'raw_meat'))),step(opt(req(2,'various_fruit'),req(2,'various_mushrooms'),req(2,'various_herbs'),req(4,'raw_meat'))),step(opt(req(2,'various_fruit'),req(2,'various_mushrooms'),req(2,'various_herbs'),req(4,'raw_meat'))))},
+   {id:'broth',name:'Broth',tier:2,recipe:recipe(step(opt(req(1,'water'),req(1,'bones'),req(1,'raw_meat'),req(1,'raw_mineral_salt'))),step(opt(req(1,'various_herbs'))),step(opt(req(1,'various_fruit'))),step(opt(req(1,'various_mushrooms'))))},
+   {id:'jerky',name:'Jerky',tier:2,recipe:recipe(step(opt(req(3,'wood_bundle'),req(1,'raw_mineral_coal'))),step(opt(req(1,'raw_meat'),req(2,'various_fruit'),req(2,'various_mushrooms'))),step(opt(req(1,'raw_mineral_salt'))))},
+   {id:'bread',name:'Bread',tier:2,recipe:recipe(step(opt(req(2,'flour_bag'),req(2,'water'),req(1,'broth'))),step(opt(req(3,'wood_bundle'),req(1,'raw_mineral_coal'))))},
+   {id:'chunky_ore_blend',name:'Chunky Ore Blend',tier:2,recipe:recipe(step(opt(req(1,'water'),req(1,'raw_ore_iron'),req(1,'raw_ore_copper'),req(1,'raw_ore_gold'))))},
+   {id:'crystal_crackers',name:'Crystal Crackers',tier:2,recipe:recipe(step(opt(req(2,'raw_mineral_crystal'))))},
+   {id:'draw_weapon_shortbow',name:'Draw Weapon (Shortbow)',tier:2,recipe:recipe(step(opt(req(2,'planks'),req(5,'wood_bundle'),req(4,'bones'))),step(opt(req(2,'planks'),req(5,'wood_bundle'),req(4,'bones'))),step(opt(req(1,'fabric'),req(2,ANY_METAL))))},
+   {id:'draw_weapon_longbow',name:'Draw Weapon (Longbow)',tier:2,recipe:recipe(step(opt(req(4,'planks'),req(10,'wood_bundle'),req(8,'bones'))),step(opt(req(4,'planks'),req(10,'wood_bundle'),req(8,'bones'))),step(opt(req(2,'fabric'),req(4,ANY_METAL))))},
+   {id:'arrow_regular',name:'Arrow (Regular)',tier:2,recipe:recipe(step(opt(req(1,ANY_METAL),req(2,'bones'),req(1,'planks')))),outputCount:5},
+   {id:'arrow_heavy',name:'Arrow (Heavy)',tier:2,recipe:recipe(step(opt(req(1,'arrow_regular'),req(2,'bones'),req(1,ANY_METAL))))},
+   {id:'quiver_arrow',name:'Quiver (Arrow)',tier:2,recipe:recipe(step(opt(req(4,'fabric'),req(2,'planks'),req(10,'wood_bundle'))),step(opt(req(2,'fabric'),req(4,'planks'),req(4,'leather'))),step(opt(req(2,ANY_METAL),req(6,'wood_bundle'))))},
+
+   {id:'compass',name:'Compass',tier:3,recipe:recipe(step(opt(req(1,'metal_ingot_gold'),req(1,'metal_ingot_steel'),req(1,'metal_ingot_copper'),req(1,'metal_ingot_iron'),req(2,'raw_mineral_crystal'))))},
+   {id:'clock',name:'Clock',tier:3,recipe:recipe(step(opt(req(1,'metal_ingot_gold'),req(2,'metal_ingot_copper'))),step(opt(req(2,'metal_ingot_iron')),opt(req(1,'metal_ingot_steel'))))},
+   {id:'binoculars',name:'Binoculars',tier:3,recipe:recipe(step(opt(req(2,'metal_ingot_iron'),req(4,'raw_mineral_crystal'),req(1,ANY_METAL))))},
+   {id:'armour_piece',name:'Armour Piece',tier:3,recipe:recipe(step(opt(req('X',ANY_METAL),req('2X','metal_ingot_steel'),req('X/2','wood_bundle'),req('X/2','leather'),req('X/2','bones'),req('X/2','scrap_metal'))),step(opt(req('X','raw_mineral_crystal'),req('2X','metal_ingot_gold'),req('X','metal_ingot_copper'))),step(opt(req('S/3','fabric'))))},
+   {id:'stew',name:'Stew',tier:3,recipe:recipe(step(opt(req(2,'broth'),req(1,'jerky'),req(4,'raw_meat'),req(2,'raw_mineral_salt'))),step(opt(req(2,'various_fruit'),req(2,'various_mushrooms'),req(2,'various_herbs'))),step(opt(req(1,'flour_bag'))))},
+   {id:'melee_weapon',name:'Melee Weapon',tier:3,recipe:recipe(step(opt(req('X/2','metal_ingot_scrap'),req('X',ANY_METAL),req('2X','metal_ingot_steel'))),step(opt(req('X/2','wood_bundle'),req('X','planks'),req('X','fabric'))),step(opt(req(1,'leather'),req(2,'bones'),req(2,'wood_bundle'),req(1,ANY_METAL))))},
+   {id:'crossbow',name:'Mechanical Weapon (Crossbow)',tier:3,recipe:recipe(step(opt(req(2,'metal_ingot_iron'),req(1,'metal_ingot_steel'))),step(opt(req(2,'planks'))),step(opt(req(1,'fabric'))),step(opt(req(1,'draw_weapon_shortbow'))))},
+   {id:'heavy_crossbow',name:'Mechanical Weapon (Heavy Crossbow)',tier:3,recipe:recipe(step(opt(req(4,'metal_ingot_iron'),req(2,'metal_ingot_steel'))),step(opt(req(3,'planks'))),step(opt(req(1,'fabric'))),step(opt(req(1,'draw_weapon_longbow'))))},
+   {id:'repeater_crossbow',name:'Mechanical Weapon (Repeater Crossbow)',tier:3,recipe:recipe(step(opt(req(1,'metal_ingot_steel'),req(4,ANY_METAL))),step(opt(req(2,'planks'))),step(opt(req(1,'quiver_bolt'))),step(opt(req(2,'draw_weapon_shortbow'))))},
+   {id:'bolt_regular',name:'Bolt (Regular)',tier:3,recipe:recipe(step(opt(req(2,ANY_METAL),req(1,'metal_ingot_steel'),req(1,'planks')))),outputCount:5},
+   {id:'bolt_heavy',name:'Bolt (Heavy)',tier:3,recipe:recipe(step(opt(req(1,'bolt_regular'),req(1,ANY_METAL))))},
+   {id:'quiver_bolt',name:'Quiver (Bolt)',tier:3,recipe:recipe(step(opt(req(4,'fabric'),req(2,'planks'))),step(opt(req(2,'fabric'),req(4,'planks'))),step(opt(req(2,ANY_METAL))))},
+
+   {id:'rune_vibrant',name:'Rune (Vibrant)',tier:4,recipe:recipe(step(opt(req(2,'raw_mineral_crystal'))),step(opt(req(1,'metal_ingot_gold')),opt(req(1,'metal_ingot_copper'))),step(opt(req(1,'rune'))))},
+   {id:'rune_dormant',name:'Rune (Dormant)',tier:4,recipe:recipe(step(opt(req(1,'metal_ingot_steel'),req(2,'metal_ingot_iron'))),step(opt(req(1,'rune'))))},
+   {id:'rune_frame',name:'Rune Frame',tier:4,recipe:recipe(step(opt(req(2,'raw_mineral_crystal'),req(2,'metal_ingot_steel'),req(2,'metal_ingot_gold'))))},
+   {id:'backpack_a',name:'Bagpack A',tier:4,recipe:recipe(step(opt(req(1,'quiver_arrow')),opt(req(1,'quiver_bolt')),opt(req(1,'quiver_bullet'))),step(opt(req(1,'quiver_arrow')),opt(req(1,'quiver_bolt')),opt(req(1,'quiver_bullet'))),step(opt(req(1,'quiver_arrow')),opt(req(1,'quiver_bolt')),opt(req(1,'quiver_bullet'))))},
+   {id:'backpack_b',name:'Bagpack B',tier:4,recipe:recipe(step(opt(req(1,'quiver_arrow')),opt(req(1,'quiver_bolt')),opt(req(1,'quiver_bullet'))),step(opt(req(8,'leather'))),step(opt(req(2,'fabric'),req(2,'planks'))))},
+   {id:'backpack_c',name:'Bagpack C',tier:4,recipe:recipe(step(opt(req(1,'backpack_d'))),step(opt(req(4,'fabric'),req(12,'leather'))),step(opt(req(1,ANY_METAL))))},
+   {id:'backpack_d',name:'Bagpack D',tier:4,recipe:recipe(step(opt(req(6,'fabric'),req(2,ANY_METAL))))},
+   {id:'firearm_pistol',name:'Mechanical Weapon (Firearm - Pistol)',tier:4,recipe:recipe(step(opt(req(1,'planks'),req(2,ANY_METAL))),step(opt(req(1,'metal_ingot_steel'),req(2,ANY_METAL))),step(opt(req(1,'metal_ingot_copper'),req(2,ANY_METAL))))},
+   {id:'firearm_rifle',name:'Mechanical Weapon (Firearm - Rifle)',tier:4,recipe:recipe(step(opt(req(3,'planks'),req(4,ANY_METAL))),step(opt(req(2,'metal_ingot_steel'),req(6,ANY_METAL))),step(opt(req(2,'metal_ingot_copper'),req(3,ANY_METAL))))},
+   {id:'firearm_sweeper',name:'Mechanical Weapon (Firearm - Sweeper)',tier:4,recipe:recipe(step(opt(req(2,'planks'),req(4,ANY_METAL))),step(opt(req(3,'metal_ingot_steel'),req(5,ANY_METAL))),step(opt(req(3,'metal_ingot_copper'),req(4,ANY_METAL))))},
+   {id:'bullet_regular',name:'Bullet (Regular)',tier:4,recipe:recipe(step(opt(req(1,'metal_ingot_steel'),req(2,ANY_METAL))),step(opt(req(1,'raw_mineral_crystal'))),step(opt(req(1,'raw_mineral_coal')))),outputCount:5},
+   {id:'bullet_heavy',name:'Bullet (Heavy)',tier:4,recipe:recipe(step(opt(req(1,'bullet_regular'),req(1,ANY_METAL))),step(opt(req(1,'raw_mineral_coal'))))},
+   {id:'quiver_bullet',name:'Quiver (Bullet)',tier:4,recipe:recipe(step(opt(req(5,'fabric'),req(3,'planks'))),step(opt(req(3,'fabric'),req(5,'planks'))),step(opt(req(2,'metal_ingot_steel'))))},
+   {id:'attachment_loading_tool',name:'Mechanical Weapon Attachment (Loading Tool)',tier:4,recipe:recipe(step(opt(req(1,ANY_METAL),req(2,'metal_ingot_iron'),req(1,'metal_ingot_copper'))))},
+   {id:'attachment_long_barrel',name:'Mechanical Weapon Attachment (Long Barrel)',tier:4,recipe:recipe(step(opt(req(1,ANY_METAL),req(3,'metal_ingot_iron'))))},
+   {id:'attachment_custom_stock',name:'Mechanical Weapon Attachment (Custom Stock)',tier:4,recipe:recipe(step(opt(req(1,'planks'),req(2,'wood_bundle'),req(1,'fabric'),req(1,ANY_METAL))))},
+   {id:'attachment_bipod',name:'Mechanical Weapon Attachment (Bipod)',tier:4,recipe:recipe(step(opt(req(1,'fabric'),req(2,ANY_METAL),req(2,'metal_ingot_iron'))))},
+   {id:'attachment_pavise',name:'Mechanical Weapon Attachment (Pavise)',tier:4,recipe:recipe(step(opt(req(1,'attachment_bipod'),req(3,'planks'))))},
+   {id:'attachment_magical_barrel',name:'Mechanical Weapon Attachment (Magical Barrel)',tier:4,recipe:recipe(step(opt(req(1,'rune_vibrant'),req(1,'attachment_long_barrel'),req(2,'raw_mineral_crystal'))))}
+  ]
+ };
+}
+
+let db=load();
+let ui={tab:'checker',selectedItem:'',selectedRecipe:'',selectedSettlement:'standard',quantityX:1,choices:{}};
+
+function load(){
+ try{const raw=localStorage.getItem(STORE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&parsed.items)return parsed}}catch(e){}
+ return initialData();
+}
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(db))}
+function download(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rpg-market-database.json';a.click()}
+function item(id){return db.items.find(i=>i.id===id)}
+function itemOptions(){return db.items.slice().sort((a,b)=>a.tier-b.tier||a.name.localeCompare(b.name)).map(i=>`<option value="${i.id}">${esc(i.name)} — T${i.tier}</option>`).join('')}
+function settlementOptions(){return db.settlements.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function currency(){return db.currencies.find(c=>c.id===db.activeCurrency)||db.currencies[0]||{symbol:''}}
+function fmt(n){return (Math.round(n*100)/100).toFixed(2)}
+function money(n){return fmt(n)+currency().symbol}
+
+function qtyValue(expr,X,S){
+ const clean=String(expr??'1').trim()||'1';
+ if(!/^[\dXxSs+\-*/(). ]+$/.test(clean)) throw new Error('Invalid quantity: '+clean);
+ const value=Function('X','S','return ('+clean.replace(/x/gi,'X')+')')(Number(X)||0,Number(S)||0);
+ if(!isFinite(value)||value<0) throw new Error('Invalid quantity result: '+clean);
+ return value;
+}
+function scarcityMultiplier(itemId,settlement){
+ const it=item(itemId);if(!it||it.tier!==1)return 1;
+ if(!settlement.biome)return 1;
+ const name=it.name;const local=(db.biomes[settlement.biome]?.table||[]).filter(n=>n===name).length;
+ if(local>=2)return .40;if(local===1)return .80;
+ const nearby=(settlement.nearby||[]).some(b=>(db.biomes[b]?.table||[]).includes(name));
+ return nearby?1.40:1.80;
+}
+function resolveItem(ref){return ref.startsWith('any:')?null:item(ref)}
+function familyItems(ref){return ref.startsWith('any:')?(db.families[ref.slice(4)]?.items||[]):[]}
+
+function calculate(itemId,settlementId,X=1,choices={}){
+ const settlement=db.settlements.find(s=>s.id===settlementId);if(!settlement)throw new Error('Unknown settlement');
+ const memo={},lines=[],errors=[];
+ function unitValue(id,depth){
+  if(depth>30)throw new Error('Recipe recursion too deep: '+id);
+  if(memo[id]!==undefined)return memo[id];
+  const it=item(id);if(!it)throw new Error('Unknown item: '+id);
+  if(it.tier===1){const v=(Number(it.baseValue)||0)*scarcityMultiplier(id,settlement);memo[id]=v;return v}
+  if(!it.recipe||!it.recipe.length){errors.push(it.name+' has no recipe');memo[id]=0;return 0}
+  let materialCost=0;
+  it.recipe.forEach((stp,si)=>{
+   const key=id+':'+si;const choice=choices[key]??0;const option=stp.options[choice]||stp.options[0];if(!option)return;
+   option.requirements.forEach(r=>{
+    let target=r.item;
+    if(target.startsWith('any:')){
+     const fam=familyItems(target);const chosen=choices[key+':family'];
+     target=fam.includes(chosen)?chosen:fam[0];
+     if(!target){errors.push('No item available in family '+target);return}
+    }
+    let q;try{q=qtyValue(r.qty,X,S)}catch(e){errors.push(e.message);q=0}
+    const unit=unitValue(target,depth+1);const lineCost=q*unit;materialCost+=lineCost;S+=q;
+    lines.push({parent:it.name,step:si+1,item:target,itemName:item(target)?.name||target,qty:q,unit,scarcity:scarcityMultiplier(target,settlement),cost:lineCost,alternative:stp.options.length>1});
+   });
+  });
+  const tierMult=1+(db.settings.tierBonusPerTier||0)*(Math.max(1,it.tier)-1);
+  const value=materialCost*tierMult;memo[id]=value;return value;
+ }
+ let S=0;const value=unitValue(itemId,0);
+ const sellRaw=value*(settlement.sell??db.settings.merchantSell);
+ const buyRaw=value*(settlement.buy??db.settings.playerSell);
+ const sell=db.settings.roundMerchant==='up'?Math.ceil(sellRaw):Math.round(sellRaw);
+ const buy=db.settings.roundPlayer==='down'?Math.floor(buyRaw):Math.round(buyRaw);
+ return {item:itemId,settlement,settlementId,X,value,sellRaw,buyRaw,sell,buy,lines,errors,tier:item(itemId)?.tier||1};
+}
+
+function renderTabs(){
+ const tabs=[['checker','Price Checker'],['workshop','Crafting Workshop'],['settlements','Merchants & Settlements'],['database','Database Editor'],['data','Import / Export']];
+ document.getElementById('tabs').innerHTML=tabs.map(([id,label])=>`<button class="${ui.tab===id?'primary':''}" onclick="setTab('${id}')">${label}</button>`).join('');
+}
+function setTab(tab){ui.tab=tab;render()}
+function render(){renderTabs();const main=document.getElementById('main');main.innerHTML=({checker:renderChecker,workshop:renderWorkshop,settlements:renderSettlements,database:renderDatabase,data:renderData}[ui.tab])();}
+
+function renderChecker(){
+ const it=item(ui.selectedItem)||db.items[0];ui.selectedItem=it.id;
+ const s=db.settlements.find(x=>x.id===ui.selectedSettlement)||db.settlements[0];ui.selectedSettlement=s.id;
+ let result=null,error='';
+ try{result=calculate(it.id,s.id,ui.quantityX,ui.choices)}catch(e){error=e.message}
+ const cur=currency();
+ return `<div class="card"><h2>Price Checker</h2>
+ <div class="row">
+  <div class="field"><label>Item</label><select onchange="ui.selectedItem=this.value;render()">${itemOptions().replace(`value="${it.id}"`,`value="${it.id}" selected`)}</select></div>
+  <div class="field"><label>Merchant / settlement</label><select onchange="ui.selectedSettlement=this.value;render()">${settlementOptions().replace(`value="${s.id}"`,`value="${s.id}" selected`)}</select></div>
+  <div class="field"><label>Quantity X</label><input type="number" min="0" step="any" value="${ui.quantityX}" onchange="ui.quantityX=Number(this.value)||0;render()"></div>
+ </div>
+ ${error?`<div class="notice bad">${esc(error)}</div>`:''}
+ ${result?`<div class="breakdown"><table><tr><th>Calculation</th><th class="num">Value</th></tr>
+ <tr><td>Recipe / gatherable base value</td><td class="num">${money(result.value)}</td></tr>
+ <tr><td>Merchant sell multiplier</td><td class="num">× ${fmt(s.sell??db.settings.merchantSell)}</td></tr>
+ <tr><td>Merchant price, rounded ${db.settings.roundMerchant}</td><td class="num total good">${result.sell} ${esc(cur.symbol)}</td></tr>
+ <tr><td>Player sell-back multiplier</td><td class="num">× ${fmt(s.buy??db.settings.playerSell)}</td></tr>
+ <tr><td>Player receives, rounded ${db.settings.roundPlayer}</td><td class="num total">${result.buy} ${esc(cur.symbol)}</td></tr></table>
+ <h3>Price-determining steps</h3>${breakdownTable(result)}</div>`:''}
+ </div>`;
+}
+
+function breakdownTable(result){
+ if(!result.lines.length)return '<p class="muted">No recipe steps.</p>';
+ return `<table><tr><th>Recipe</th><th>Step</th><th>Material</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Scarcity</th><th class="num">Line cost</th></tr>
+ ${result.lines.map(l=>`<tr><td>${esc(l.parent)}</td><td>${l.step}</td><td>${esc(l.itemName)}${l.alternative?' <span class="pill">alternative</span>':''}</td><td class="num">${fmt(l.qty)}</td><td class="num">${money(l.unit)}</td><td class="num">× ${fmt(l.scarcity)}</td><td class="num">${money(l.cost)}</td></tr>`).join('')}</table>`;
+}
+
+function renderWorkshop(){
+ const crafted=db.items.filter(i=>i.tier>1);const it=item(ui.selectedRecipe)||crafted[0];ui.selectedRecipe=it?.id||'';
+ const s=db.settlements.find(x=>x.id===ui.selectedSettlement)||db.settlements[0];ui.selectedSettlement=s.id;
+ let result=null,error='';
+ try{result=calculate(it.id,s.id,ui.quantityX,ui.choices)}catch(e){error=e.message}
+ const controls=it?.recipe?.map((stp,si)=>{
+  const key=it.id+':'+si;const selected=ui.choices[key]??0;
+  return `<div class="step"><strong>Step ${si+1}</strong>${stp.options.length>1?' — choose one alternative':''}
+  ${stp.options.map((o,oi)=>`<label class="small" style="display:block;margin:3px 0"><input type="radio" name="${key}" ${oi===selected?'checked':''} onchange="ui.choices['${key}']=${oi};render()"> ${esc(optionText(o))}</label>`).join('')}
+  ${familyControl(it.id,si,stp)}</div>`}).join('')||'<p class="muted">This item has no recipe.</p>';
+ return `<div class="card"><h2>Crafting Workshop</h2>
+ <div class="row">
+  <div class="field"><label>Recipe</label><select onchange="ui.selectedRecipe=this.value;render()">${crafted.map(i=>`<option value="${i.id}" ${i.id===it?.id?'selected':''}>${esc(i.name)} — T${i.tier}</option>`).join('')}</select></div>
+  <div class="field"><label>Merchant / settlement</label><select onchange="ui.selectedSettlement=this.value;render()">${settlementOptions().replace(`value="${s.id}"`,`value="${s.id}" selected`)}</select></div>
+  <div class="field"><label>Variable X</label><input type="number" min="0" step="any" value="${ui.quantityX}" onchange="ui.quantityX=Number(this.value)||0;render()"></div>
+ </div>
+ ${error?`<div class="notice bad">${esc(error)}</div>`:''}
+ <h3>Recipe choices</h3>${controls}
+ ${result?`<div class="breakdown"><p>Material cost: <strong>${money(result.value)}</strong> — Tier ${result.tier} bonus included.</p>
+ <p>Merchant sells for <strong class="good">${result.sell} ${esc(currency().symbol)}</strong>; player sells back for <strong>${result.buy} ${esc(currency().symbol)}</strong>.</p>
+ ${it?.outputCount&&it.outputCount>1?`<p class="muted">Batch output: ${it.outputCount} units. Cost per unit: ${money(result.value/it.outputCount)} before merchant multipliers.</p>`:''}
+ <h3>Full cost breakdown</h3>${breakdownTable(result)}</div>`:''}
+ </div>`;
+}
+function optionText(o){return o.requirements.map(r=>`${r.qty}× ${r.item.startsWith('any:')?(db.families[r.item.slice(4)]?.name||r.item):item(r.item)?.name||r.item}`).join(' + ')}
+function familyControl(itemId,si,stp){
+ const key=itemId+':'+si+':family';const hasFamily=stp.options.some(o=>o.requirements.some(r=>r.item.startsWith('any:')));if(!hasFamily)return '';
+ const fam=db.families.metal_ingots;const chosen=ui.choices[key]||fam.items[0];
+ return `<div class="field" style="margin-top:6px"><label>Metal Ingot (ANY)</label><select onchange="ui.choices['${key}']=this.value;render()">${fam.items.map(id=>`<option value="${id}" ${id===chosen?'selected':''}>${esc(item(id)?.name||id)}</option>`).join('')}</select></div>`;
+}
+
+function renderSettlements(){
+ return `<div class="card"><h2>Merchants & Settlements</h2>
+ <div class="row"><div class="field"><label>Global merchant sell</label><input type="number" step="0.01" value="${db.settings.merchantSell}" onchange="db.settings.merchantSell=Number(this.value)||0;save();render()"></div>
+ <div class="field"><label>Global player sell-back</label><input type="number" step="0.01" value="${db.settings.playerSell}" onchange="db.settings.playerSell=Number(this.value)||0;save();render()"></div>
+ <div class="field"><label>Tier bonus per tier</label><input type="number" step="0.01" value="${db.settings.tierBonusPerTier}" onchange="db.settings.tierBonusPerTier=Number(this.value)||0;save();render()"></div></div>
+ <table><tr><th>Name</th><th>Biome</th><th>Nearby biomes</th><th class="num">Sell</th><th class="num">Buy</th><th></th></tr>
+ ${db.settlements.map((s,i)=>`<tr><td><input value="${esc(s.name)}" onchange="db.settlements[${i}].name=this.value;save()"></td>
+ <td><select onchange="db.settlements[${i}].biome=this.value;save();render()"><option value="">None</option>${Object.entries(db.biomes).map(([id,b])=>`<option value="${id}" ${s.biome===id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></td>
+ <td><select multiple size="3" onchange="db.settlements[${i}].nearby=[...this.selectedOptions].map(o=>o.value);save();render()">${Object.entries(db.biomes).map(([id,b])=>`<option value="${id}" ${(s.nearby||[]).includes(id)?'selected':''}>${esc(b.name)}</option>`).join('')}</select></td>
+ <td class="num"><input type="number" step="0.01" value="${s.sell}" onchange="db.settlements[${i}].sell=Number(this.value)||0;save()"></td>
+ <td class="num"><input type="number" step="0.01" value="${s.buy}" onchange="db.settlements[${i}].buy=Number(this.value)||0;save()"></td>
+ <td><button class="danger" onclick="deleteSettlement(${i})">Delete</button></td></tr>`).join('')}</table>
+ <div class="actions"><button class="primary" onclick="addSettlement()">Add merchant / settlement</button></div>
+ <h3>Biome loot tables</h3><p class="small muted">Repeated entries create local abundance. These tables determine gatherable scarcity.</p>
+ ${Object.entries(db.biomes).map(([id,b])=>`<div class="breakdown"><strong>${esc(b.name)}</strong><div>${b.table.map((n,i)=>`<span class="pill">${esc(n)}${countOccurrences(b.table,n)>1?' ×'+countOccurrences(b.table,n):''}</span>`).join('')}</div></div>`).join('')}
+ </div>`;
+}
+function countOccurrences(arr,n){return arr.filter(x=>x===n).length}
+function addSettlement(){db.settlements.push({id:'settlement_'+Date.now(),name:'New Settlement',biome:'',nearby:[],sell:db.settings.merchantSell,buy:db.settings.playerSell});save();render()}
+function deleteSettlement(i){if(confirm('Delete this merchant/settlement profile?')){db.settlements.splice(i,1);save();render()}}
+
+function renderDatabase(){
+ const it=item(ui.selectedItem)||db.items[0];ui.selectedItem=it.id;
+ return `<div class="card"><h2>Database Editor</h2>
+ <div class="row"><div class="field"><label>Item</label><select onchange="ui.selectedItem=this.value;render()">${itemOptions().replace(`value="${it.id}"`,`value="${it.id}" selected`)}</select></div>
+ <div class="field"><label>Name</label><input value="${esc(it.name)}" onchange="editItem('${it.id}','name',this.value)"></div>
+ <div class="field"><label>Tier</label><input type="number" min="1" value="${it.tier}" onchange="editItem('${it.id}','tier',Number(this.value))"></div>
+ ${it.tier===1?`<div class="field"><label>Base value</label><input type="number" step="0.01" value="${it.baseValue||0}" onchange="editItem('${it.id}','baseValue',Number(this.value))"></div>`:''}
+ </div>
+ <div class="actions"><button class="primary" onclick="addItem()">Add item</button><button class="danger" onclick="deleteItem('${it.id}')">Delete item</button></div>
+ ${it.tier>1?recipeEditor(it):'<p class="muted">Tier 1 items use their base value; crafted items derive value from materials and tier.</p>'}
+ </div>`;
+}
+function editItem(id,field,value){const it=item(id);if(!it)return;if(field==='tier')value=Math.max(1,Number(value)||1);it[field]=value;save();render()}
+function addItem(){const id='item_'+Date.now();db.items.push({id,name:'New Item',tier:1,baseValue:0});ui.selectedItem=id;save();render()}
+function deleteItem(id){if(!confirm('Delete item and its recipe?'))return;db.items=db.items.filter(i=>i.id!==id);if(ui.selectedItem===id)ui.selectedItem='';save();render()}
+function recipeEditor(it){
+ it.recipe=it.recipe||[];
+ return `<h3>Recipe — ${esc(it.name)}</h3><p class="small muted">Each step may contain alternative material sets. A requirement using <code>any:metal_ingots</code> can be fulfilled by any metal ingot.</p>
+ ${it.recipe.map((stp,si)=>{
+  const key=it.id+':'+si;
+  return `<div class="step"><strong>Step ${si+1}</strong>
+  ${stp.options.map((o,oi)=>`<div style="margin:8px 0"><strong class="small">Alternative ${oi+1}</strong>
+   ${o.requirements.map((r,ri)=>`<div class="row"><div class="field"><label>Quantity</label><input value="${esc(r.qty)}" onchange="editReq('${it.id}',${si},${oi},${ri},'qty',this.value)"></div>
+   <div class="field"><label>Material / family</label><select onchange="editReq('${it.id}',${si},${oi},${ri},'item',this.value)">${materialOptions(r.item)}</select></div>
+   <button class="danger" onclick="removeReq('${it.id}',${si},${oi},${ri})">Remove</button></div>`).join('')}
+   <button onclick="addReq('${it.id}',${si},${oi})">Add material</button>
+   ${stp.options.length>1?`<button class="danger" onclick="removeOption('${it.id}',${si},${oi})">Remove alternative</button>`:''}</div>`).join('')}
+  <button onclick="addOption('${it.id}',${si})">Add alternative</button>
+  <button class="danger" onclick="removeStep('${it.id}',${si})">Remove step</button></div>`}).join('')}
+ <div class="actions"><button class="primary" onclick="addStep('${it.id}')">Add recipe step</button>
+ ${it.outputCount?`<div class="field"><label>Batch output</label><input type="number" min="1" value="${it.outputCount}" onchange="editItem('${it.id}','outputCount',Number(this.value))"></div>`:`<button onclick="editItem('${it.id}','outputCount',5)">Add batch output (5)</button>`}</div>`;
+}
+function materialOptions(selected){
+ const families=Object.entries(db.families).map(([id,f])=>`<option value="any:${id}" ${selected==='any:'+id?'selected':''}>${esc(f.name)}</option>`).join('');
+ return families+itemOptions().replace(`value="${selected}"`,`value="${selected}" selected`);
+}
+function addStep(id){item(id).recipe.push(step(opt(req(1,'wood_bundle'))));save();render()}
+function removeStep(id,si){item(id).recipe.splice(si,1);save();render()}
+function addOption(id,si){item(id).recipe[si].options.push(opt(req(1,'wood_bundle')));save();render()}
+function removeOption(id,si,oi){item(id).recipe[si].options.splice(oi,1);save();render()}
+function addReq(id,si,oi){item(id).recipe[si].options[oi].requirements.push(req(1,'wood_bundle'));save();render()}
+function removeReq(id,si,oi,ri){item(id).recipe[si].options[oi].requirements.splice(ri,1);save();render()}
+function editReq(id,si,oi,ri,field,value){item(id).recipe[si].options[oi].requirements[ri][field]=field==='qty'?String(value):value;save();render()}
+
+function renderData(){
+ return `<div class="card"><h2>Import / Export</h2>
+ <p>Export saves every item, recipe, currency, biome table, settlement profile, and setting as a portable JSON file. Import replaces the current database.</p>
+ <div class="actions"><button class="primary" onclick="download()">Export JSON</button>
+ <label class="btn"><input type="file" accept=".json,application/json" class="hidden" onchange="importJson(this)">Import JSON</label>
+ <button class="danger" onclick="resetData()">Reset to initial RPG data</button></div>
+ <h3>Current database JSON</h3><textarea id="jsonEditor">${esc(JSON.stringify(db,null,2))}</textarea>
+ <div class="actions"><button onclick="applyJson()">Apply JSON editor changes</button></div>
+ <p class="small muted">Data is also saved automatically in this browser after edits.</p></div>`;
+}
+function importJson(input){const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!parsed.items)throw new Error('File does not contain an items array');db=parsed;save();ui.selectedItem='';ui.selectedRecipe='';render()}catch(e){alert('Import failed: '+e.message)}};reader.readAsText(file)}
+function applyJson(){try{const parsed=JSON.parse(document.getElementById('jsonEditor').value);if(!parsed.items)throw new Error('Missing items array');db=parsed;save();render()}catch(e){alert('Invalid JSON: '+e.message)}}
+function resetData(){if(confirm('Reset all local changes to the initial RPG data?')){db=initialData();save();ui.selectedItem='';ui.selectedRecipe='';render()}}
+
+window.addEventListener('beforeunload',save);
+render();
+</script>
+</body>
+</html>

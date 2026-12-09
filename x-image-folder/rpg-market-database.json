@@ -1,0 +1,2853 @@
+{
+  "version": 1,
+  "currencies": [
+    {
+      "id": "stones",
+      "name": "Erstonian Stones",
+      "symbol": " Stones",
+      "rate": 1
+    }
+  ],
+  "activeCurrency": "stones",
+  "settings": {
+    "merchantSell": 1.3,
+    "playerSell": 0.7,
+    "tierBonusPerTier": 0.1,
+    "roundMerchant": "up",
+    "roundPlayer": "down"
+  },
+  "families": {
+    "metal_ingots": {
+      "name": "Metal Ingot (ANY)",
+      "items": [
+        "metal_ingot_iron",
+        "metal_ingot_copper",
+        "metal_ingot_gold",
+        "metal_ingot_steel",
+        "metal_ingot_scrap"
+      ]
+    }
+  },
+  "biomes": {
+    "plains": {
+      "name": "Plains",
+      "table": [
+        "Various Fruit",
+        "Various Herbs",
+        "Raw Meat",
+        "Various Fruit",
+        "Bones",
+        "Various Herbs",
+        "Leather",
+        "Raw Mineral (Salt)",
+        "Various Mushrooms",
+        "Raw Meat",
+        "Wood Bundle",
+        "Bones"
+      ]
+    },
+    "hills": {
+      "name": "Hills",
+      "table": [
+        "Raw Ore (Iron)",
+        "Various Herbs",
+        "Bones",
+        "Raw Mineral (Coal)",
+        "Leather",
+        "Raw Ore (Copper)",
+        "Wood Bundle",
+        "Various Mushrooms",
+        "Raw Mineral (Crystal)",
+        "Raw Meat",
+        "Raw Ore (Gold)",
+        "Various Fruit"
+      ]
+    },
+    "forest": {
+      "name": "Forest",
+      "table": [
+        "Wood Bundle",
+        "Various Mushrooms",
+        "Wood Bundle",
+        "Raw Meat",
+        "Hide Leather",
+        "Bones",
+        "Various Fruit",
+        "Wood Bundle",
+        "Various Mushrooms",
+        "Various Herbs",
+        "Wood Bundle",
+        "Raw Mineral (Salt)"
+      ]
+    },
+    "mountain": {
+      "name": "Mountain",
+      "table": [
+        "Raw Ore (Iron)",
+        "Raw Mineral (Coal)",
+        "Raw Mineral (Crystal)",
+        "Bones",
+        "Raw Ore (Copper)",
+        "Raw Mineral (Salt)",
+        "Raw Ore (Iron)",
+        "Raw Mineral (Coal)",
+        "Raw Ore (Gold)",
+        "Raw Mineral (Salt)",
+        "Various Mushrooms",
+        "Raw Ore (Gold)"
+      ]
+    }
+  },
+  "settlements": [
+    {
+      "id": "standard",
+      "name": "Standard Merchant",
+      "biome": "",
+      "nearby": [],
+      "sell": 1.3,
+      "buy": 0.7
+    },
+    {
+      "id": "premium",
+      "name": "Premium / Travelling Merchant",
+      "biome": "",
+      "nearby": [],
+      "sell": 1.7,
+      "buy": 0.3
+    },
+    {
+      "id": "settlement_1795253089143",
+      "name": "Erstonia",
+      "biome": "plains",
+      "nearby": [
+        "hills"
+      ],
+      "sell": 1.3,
+      "buy": 0.7
+    },
+    {
+      "id": "settlement_1795253167533",
+      "name": "Bellhorn",
+      "biome": "mountain",
+      "nearby": [
+        "hills"
+      ],
+      "sell": 1.3,
+      "buy": 0.7
+    },
+    {
+      "id": "settlement_1795253182576",
+      "name": "Valleypeak",
+      "biome": "mountain",
+      "nearby": [
+        "plains"
+      ],
+      "sell": 1.3,
+      "buy": 0.7
+    },
+    {
+      "id": "settlement_1795253201438",
+      "name": "McGriff - Longhorn",
+      "biome": "plains",
+      "nearby": [
+        "forest"
+      ],
+      "sell": 1.7,
+      "buy": 0.3
+    }
+  ],
+  "items": [
+    {
+      "id": "wood_bundle",
+      "name": "Wood Bundle",
+      "tier": 1,
+      "baseValue": 5
+    },
+    {
+      "id": "bones",
+      "name": "Bones",
+      "tier": 1,
+      "baseValue": 3
+    },
+    {
+      "id": "leather",
+      "name": "Leather",
+      "tier": 1,
+      "baseValue": 8
+    },
+    {
+      "id": "raw_meat",
+      "name": "Raw Meat",
+      "tier": 1,
+      "baseValue": 10
+    },
+    {
+      "id": "raw_ore_iron",
+      "name": "Raw Ore (Iron)",
+      "tier": 1,
+      "baseValue": 7
+    },
+    {
+      "id": "raw_ore_copper",
+      "name": "Raw Ore (Copper)",
+      "tier": 1,
+      "baseValue": 12
+    },
+    {
+      "id": "raw_ore_gold",
+      "name": "Raw Ore (Gold)",
+      "tier": 1,
+      "baseValue": 15
+    },
+    {
+      "id": "raw_mineral_crystal",
+      "name": "Raw Mineral (Crystal)",
+      "tier": 1,
+      "baseValue": 10
+    },
+    {
+      "id": "raw_mineral_coal",
+      "name": "Raw Mineral (Coal)",
+      "tier": 1,
+      "baseValue": 20
+    },
+    {
+      "id": "raw_mineral_salt",
+      "name": "Raw Mineral (Salt)",
+      "tier": 1,
+      "baseValue": 10
+    },
+    {
+      "id": "various_fruit",
+      "name": "Various Fruit",
+      "tier": 1,
+      "baseValue": 7
+    },
+    {
+      "id": "various_herbs",
+      "name": "Various Herbs",
+      "tier": 1,
+      "baseValue": 6
+    },
+    {
+      "id": "various_mushrooms",
+      "name": "Various Mushrooms",
+      "tier": 1,
+      "baseValue": 5
+    },
+    {
+      "id": "scrap_metal",
+      "name": "Scrap Metal",
+      "tier": 1,
+      "baseValue": 1
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "tier": 1,
+      "baseValue": 1
+    },
+    {
+      "id": "rune",
+      "name": "Rune",
+      "tier": 1,
+      "baseValue": 50
+    },
+    {
+      "id": "metal_ingot_iron",
+      "name": "Metal Ingot (Iron)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "raw_ore_iron"
+                },
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_coal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metal_ingot_copper",
+      "name": "Metal Ingot (Copper)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "raw_ore_copper"
+                },
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_coal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metal_ingot_gold",
+      "name": "Metal Ingot (Gold)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "raw_ore_gold"
+                },
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_coal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metal_ingot_steel",
+      "name": "Metal Ingot (Steel)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_iron"
+                },
+                {
+                  "qty": "2",
+                  "item": "raw_mineral_coal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metal_ingot_scrap",
+      "name": "Metal Ingot (Scrap)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "scrap_metal"
+                },
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_coal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fabric",
+      "name": "Fabric",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "various_herbs"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "leather"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flour_bag",
+      "name": "Flour Bag",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "various_herbs"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "various_fruit"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "various_mushrooms"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "bones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "fabric"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planks",
+      "name": "Planks",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "wood_bundle"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "container",
+      "name": "Container",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "fabric"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "raw_mineral_crystal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedroll",
+      "name": "Bedroll",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "wood_bundle"
+                },
+                {
+                  "qty": "4",
+                  "item": "fabric"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healing_item",
+      "name": "Healing Item",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_fruit"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_mushrooms"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_herbs"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "raw_meat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_fruit"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_mushrooms"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_herbs"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "raw_meat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_fruit"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_mushrooms"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_herbs"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "raw_meat"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "broth",
+      "name": "Broth",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "water"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "various_herbs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "various_fruit"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "various_mushrooms"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "bones"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_meat"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_salt"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jerky",
+      "name": "Jerky",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_coal"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "wood_bundle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_meat"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_fruit"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_mushrooms"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_salt"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bread",
+      "name": "Bread",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "flour_bag"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_coal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "water"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "broth"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outputCount": 2
+    },
+    {
+      "id": "chunky_ore_blend",
+      "name": "Chunky Ore Blend",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "water"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_ore_copper"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_ore_gold"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_ore_iron"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_ore_copper"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_ore_gold"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_ore_iron"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_ore_copper"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_ore_gold"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_ore_iron"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crystal_crackers",
+      "name": "Crystal Crackers",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "raw_mineral_crystal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw_weapon_shortbow",
+      "name": "Draw Weapon (Shortbow)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "5",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "bones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "5",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "bones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "fabric"
+                },
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw_weapon_longbow",
+      "name": "Draw Weapon (Longbow)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "10",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "8",
+                  "item": "bones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "10",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "8",
+                  "item": "bones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "fabric"
+                },
+                {
+                  "qty": "4",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrow_regular",
+      "name": "Arrow (Regular)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "bones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outputCount": 5
+    },
+    {
+      "id": "arrow_heavy",
+      "name": "Arrow (Heavy)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "arrow_regular"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "bones"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiver_arrow",
+      "name": "Quiver (Arrow)",
+      "tier": 2,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "fabric"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "10",
+                  "item": "wood_bundle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "fabric"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "leather"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "6",
+                  "item": "wood_bundle"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compass",
+      "name": "Compass",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_gold"
+                },
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_steel"
+                },
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_copper"
+                },
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_iron"
+                },
+                {
+                  "qty": "2",
+                  "item": "raw_mineral_crystal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_gold"
+                },
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_copper"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_iron"
+                },
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binoculars",
+      "name": "Binoculars",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_iron"
+                },
+                {
+                  "qty": "4",
+                  "item": "raw_mineral_crystal"
+                },
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "armour_piece",
+      "name": "Armour Piece",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2X",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X/2",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X/2",
+                  "item": "leather"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X/2",
+                  "item": "bones"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X/2",
+                  "item": "scrap_metal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "raw_mineral_crystal"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2X",
+                  "item": "metal_ingot_gold"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "metal_ingot_copper"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "S/3",
+                  "item": "fabric"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stew",
+      "name": "Stew",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "broth"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "jerky"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "raw_meat"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "raw_mineral_salt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_fruit"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_mushrooms"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "various_herbs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "flour_bag"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "melee_weapon",
+      "name": "Melee Weapon",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "X/2",
+                  "item": "metal_ingot_scrap"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2X",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "X/2",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "X",
+                  "item": "fabric"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "leather"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "bones"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "wood_bundle"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crossbow",
+      "name": "Mechanical Weapon (Crossbow)",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_iron"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "fabric"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "draw_weapon_shortbow"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy_crossbow",
+      "name": "Mechanical Weapon (Heavy Crossbow)",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "metal_ingot_iron"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "fabric"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "draw_weapon_longbow"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repeater_crossbow",
+      "name": "Mechanical Weapon (Repeater Crossbow)",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_bolt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "draw_weapon_shortbow"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bolt_regular",
+      "name": "Bolt (Regular)",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outputCount": 5
+    },
+    {
+      "id": "bolt_heavy",
+      "name": "Bolt (Heavy)",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "bolt_regular"
+                },
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiver_bolt",
+      "name": "Quiver (Bolt)",
+      "tier": 3,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "fabric"
+                },
+                {
+                  "qty": "2",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "fabric"
+                },
+                {
+                  "qty": "4",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rune_vibrant",
+      "name": "Rune (Vibrant)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "raw_mineral_crystal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_gold"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_copper"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "rune"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rune_dormant",
+      "name": "Rune (Dormant)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_steel"
+                },
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_iron"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "rune"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rune_frame",
+      "name": "Rune Frame",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "raw_mineral_crystal"
+                },
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_steel"
+                },
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_gold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backpack_a",
+      "name": "Bagpack A",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_arrow"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_bolt"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_bullet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_arrow"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_bolt"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_bullet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_arrow"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_bolt"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_bullet"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backpack_b",
+      "name": "Bagpack B",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_arrow"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_bolt"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "quiver_bullet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "8",
+                  "item": "leather"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "fabric"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backpack_c",
+      "name": "Bagpack C",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "backpack_d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "fabric"
+                },
+                {
+                  "qty": "12",
+                  "item": "leather"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backpack_d",
+      "name": "Bagpack D",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "6",
+                  "item": "fabric"
+                },
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firearm_pistol",
+      "name": "Mechanical Weapon (Firearm - Pistol)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_copper"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firearm_rifle",
+      "name": "Mechanical Weapon (Firearm - Rifle)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "6",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_copper"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firearm_sweeper",
+      "name": "Mechanical Weapon (Firearm - Sweeper)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "planks"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "5",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "metal_ingot_copper"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "4",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bullet_regular",
+      "name": "Bullet (Regular)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_crystal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_coal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outputCount": 5
+    },
+    {
+      "id": "bullet_heavy",
+      "name": "Bullet (Heavy)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "bullet_regular"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "raw_mineral_coal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiver_bullet",
+      "name": "Quiver (Bullet)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "5",
+                  "item": "fabric"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "3",
+                  "item": "fabric"
+                }
+              ]
+            },
+            {
+              "requirements": [
+                {
+                  "qty": "5",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_steel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attachment_loading_tool",
+      "name": "Mechanical Weapon Attachment (Loading Tool)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                },
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_iron"
+                },
+                {
+                  "qty": "1",
+                  "item": "metal_ingot_copper"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attachment_long_barrel",
+      "name": "Mechanical Weapon Attachment (Long Barrel)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                },
+                {
+                  "qty": "3",
+                  "item": "metal_ingot_iron"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attachment_custom_stock",
+      "name": "Mechanical Weapon Attachment (Custom Stock)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "planks"
+                },
+                {
+                  "qty": "2",
+                  "item": "wood_bundle"
+                },
+                {
+                  "qty": "1",
+                  "item": "fabric"
+                },
+                {
+                  "qty": "1",
+                  "item": "any:metal_ingots"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attachment_bipod",
+      "name": "Mechanical Weapon Attachment (Bipod)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "fabric"
+                },
+                {
+                  "qty": "2",
+                  "item": "any:metal_ingots"
+                },
+                {
+                  "qty": "2",
+                  "item": "metal_ingot_iron"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attachment_pavise",
+      "name": "Mechanical Weapon Attachment (Pavise)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "attachment_bipod"
+                },
+                {
+                  "qty": "3",
+                  "item": "planks"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attachment_magical_barrel",
+      "name": "Mechanical Weapon Attachment (Magical Barrel)",
+      "tier": 4,
+      "recipe": [
+        {
+          "options": [
+            {
+              "requirements": [
+                {
+                  "qty": "1",
+                  "item": "rune_vibrant"
+                },
+                {
+                  "qty": "1",
+                  "item": "attachment_long_barrel"
+                },
+                {
+                  "qty": "2",
+                  "item": "raw_mineral_crystal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
